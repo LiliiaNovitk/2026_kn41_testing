@@ -1,0 +1,61 @@
+name: "Ручний запуск"
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Ваше ім'я"
+        required: true
+        default: "Executer"
+        type: string
+      lab:
+        description: "Яку лабораторну запустити"
+        required: true
+        default: "2_lab"
+        type: choice
+        options:
+          - "1_lab"
+          - "2_lab"
+          - "3_lab"
+          - "4_lab"
+  schedule:
+    # щосереди о 10:30 за UTC (12:30 за Києвом взимку)
+    - cron: "30 10 * * 3"
+
+jobs:
+  greeting:
+    name: "Привітання"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send greeting
+        if: github.event_name == 'workflow_dispatch' && github.event.inputs.name != 'Executer'
+        run: echo "Привіт, ${{ github.event.inputs.name }}!"
+      - name: Default greeting
+        if: github.event.inputs.name == 'Executer' || github.event_name == 'schedule'
+        run: echo "Ім'я не передали, запуск від ${{ github.event_name }}"
+
+  run_lab:
+    name: "Запуск лабораторної"
+    runs-on: ubuntu-latest
+    needs: greeting
+    env:
+      LAB: ${{ github.event.inputs.lab || '2_lab' }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: pip install pytest flask coverage pytest-cov
+      - name: Show lab
+        run: |
+          echo "Обрана лабораторна: $LAB"
+          ls testing/$LAB
+      - name: Run unittest (тільки для 1_lab)
+        if: env.LAB == '1_lab'
+        working-directory: ./testing/1_lab
+        run: PYTHONPATH=src python -m unittest -v
+      - name: Run pytest
+        if: env.LAB != '1_lab'
+        working-directory: ./testing/${{ env.LAB }}
+        run: pytest -v

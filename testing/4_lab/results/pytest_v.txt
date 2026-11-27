@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- python
+rootdir: 2026_kn41_testing/testing/4_lab
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 29 items
+
+tests/test_app.py::test_create_task PASSED                               [  3%]
+tests/test_app.py::test_get_tasks PASSED                                 [  6%]
+tests/test_app.py::test_get_tasks_empty PASSED                           [ 10%]
+tests/test_app.py::test_two_tasks_order_in_db PASSED                     [ 13%]
+tests/test_app.py::test_create_task_requires_title[body0] PASSED         [ 17%]
+tests/test_app.py::test_create_task_requires_title[body1] PASSED         [ 20%]
+tests/test_app.py::test_create_task_requires_title[body2] PASSED         [ 24%]
+tests/test_app.py::test_create_task_requires_title[body3] PASSED         [ 27%]
+tests/test_app.py::test_create_task_not_json PASSED                      [ 31%]
+tests/test_app.py::test_delete_task PASSED                               [ 34%]
+tests/test_app.py::test_delete_unknown_task PASSED                       [ 37%]
+tests/test_app.py::test_export_empty_list PASSED                         [ 41%]
+tests/test_app.py::test_load_corrupted_json PASSED                       [ 44%]
+tests/test_app.py::test_export_and_load PASSED                           [ 48%]
+tests/test_library.py::test_new_book_is_available PASSED                 [ 51%]
+tests/test_library.py::test_student_without_name[] PASSED                [ 55%]
+tests/test_library.py::test_student_without_name[   ] PASSED             [ 58%]
+tests/test_library.py::test_lend_book_changes_all_objects PASSED         [ 62%]
+tests/test_library.py::test_book_cannot_be_lent_twice PASSED             [ 65%]
+tests/test_library.py::test_return_and_lend_again PASSED                 [ 68%]
+tests/test_library.py::test_return_book_not_taken PASSED                 [ 72%]
+tests/test_library.py::test_unknown_book PASSED                          [ 75%]
+tests/test_library.py::test_unregistered_student PASSED                  [ 79%]
+tests/test_library.py::test_history PASSED                               [ 82%]
+tests/test_library.py::test_messages PASSED                              [ 86%]
+tests/test_library_db.py::test_add_students[names0] PASSED               [ 89%]
+tests/test_library_db.py::test_add_students[names1] PASSED               [ 93%]
+tests/test_library_db.py::test_add_and_delete_student PASSED             [ 96%]
+tests/test_library_db.py::test_data_saved_in_file PASSED                 [100%]
+
+============================== 29 passed in 0.22s ==============================

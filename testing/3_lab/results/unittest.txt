@@ -1,0 +1,21 @@
+$ poetry run coverage erase
+$ PYTHONPATH=src poetry run coverage run -m unittest discover -s tests -t . -v
+test_invalid_length (tests.test_unittest.TestFigure.test_invalid_length) ... ok
+test_rectangle_has_four_angles (tests.test_unittest.TestFigure.test_rectangle_has_four_angles) ... ok
+test_square_has_four_angles (tests.test_unittest.TestFigure.test_square_has_four_angles) ... ok
+test_triangle_has_three_angles (tests.test_unittest.TestFigure.test_triangle_has_three_angles) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+$ poetry run coverage report -m
+Name                  Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------
+src/lab3/figure.py       22      7      8      1    60%   16, 19-21, 25-27
+src/lab3/numbers.py      11      7      4      0    27%   5-7, 11, 15-17
+-----------------------------------------------------------------
+TOTAL                    33     14     12      1    49%
+
+1 empty file skipped.
+Coverage failure: total of 49 is less than fail-under=90

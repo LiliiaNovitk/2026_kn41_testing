@@ -1,0 +1,38 @@
+test_correct_age (tests.test_functions.TestAskAge.test_correct_age) ... ok
+test_wrong_age (tests.test_functions.TestAskAge.test_wrong_age) ... ok
+test_correct_number (tests.test_functions.TestCheckNumber.test_correct_number) ... ok
+test_wrong_number (tests.test_functions.TestCheckNumber.test_wrong_number) ... ok
+test_count_symbols (tests.test_functions.TestCountSymbols.test_count_symbols) ... ok
+test_digits (tests.test_functions.TestCountVowels.test_digits) ... ok
+test_empty (tests.test_functions.TestCountVowels.test_empty) ... ok
+test_english (tests.test_functions.TestCountVowels.test_english) ... ok
+test_no_vowels (tests.test_functions.TestCountVowels.test_no_vowels) ... ok
+test_ukrainian (tests.test_functions.TestCountVowels.test_ukrainian) ... FAIL
+test_upper_case (tests.test_functions.TestCountVowels.test_upper_case) ... FAIL
+test_empty_name (tests.test_functions.TestCreateName.test_empty_name) ... ok
+test_name (tests.test_functions.TestCreateName.test_name) ... ok
+test_divide (tests.test_functions.TestDivide.test_divide) ... ok
+test_divide_by_zero (tests.test_functions.TestDivide.test_divide_by_zero) ... ok
+
+======================================================================
+FAIL: test_ukrainian (tests.test_functions.TestCountVowels.test_ukrainian)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_functions.py", line 71, in test_ukrainian
+    self.assertEqual(3, count_vowels("Лілія"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3 != 0
+
+======================================================================
+FAIL: test_upper_case (tests.test_functions.TestCountVowels.test_upper_case)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_functions.py", line 58, in test_upper_case
+    self.assertEqual(2, count_vowels("HELLO"))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 2 != 0
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.002s
+
+FAILED (failures=2)

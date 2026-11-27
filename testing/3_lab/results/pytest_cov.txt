@@ -1,0 +1,43 @@
+$ poetry run pytest --cov=lab3 --cov-branch --cov-report=term-missing --cov-fail-under=90 -v
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- python
+rootdir: 2026_kn41_testing/testing/3_lab
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 21 items
+
+tests/test_figure.py::test_triangle_angles PASSED                        [  4%]
+tests/test_figure.py::test_four_angles[\u043a\u0432\u0430\u0434\u0440\u0430\u0442-4] PASSED [  9%]
+tests/test_figure.py::test_four_angles[\u043f\u0440\u044f\u043c\u043e\u043a\u0443\u0442\u043d\u0438\u043a-4] PASSED [ 14%]
+tests/test_figure.py::test_unknown_type_uses_fallback PASSED             [ 19%]
+tests/test_figure.py::test_perimeter[\u043a\u0432\u0430\u0434\u0440\u0430\u0442-5-20] PASSED [ 23%]
+tests/test_figure.py::test_perimeter[\u043f\u0440\u044f\u043c\u043e\u043a\u0443\u0442\u043d\u0438\u043a-2-8] PASSED [ 28%]
+tests/test_figure.py::test_perimeter[\u0442\u0440\u0438\u043a\u0443\u0442\u043d\u0438\u043a-3-9] PASSED [ 33%]
+tests/test_figure.py::test_invalid_length PASSED                         [ 38%]
+tests/test_figure.py::test_invalid_type PASSED                           [ 42%]
+tests/test_figure.py::test_main PASSED                                   [ 47%]
+tests/test_no_assert.py::test_angles_without_assert PASSED               [ 52%]
+tests/test_no_assert.py::test_angles_with_assert PASSED                  [ 57%]
+tests/test_numbers.py::test_number_type[2-\u041f\u0430\u0440\u043d\u0435 \u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f: 2] PASSED [ 61%]
+tests/test_numbers.py::test_number_type[7-\u041d\u0435\u043f\u0430\u0440\u043d\u0435 \u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044f: 7] PASSED [ 66%]
+tests/test_numbers.py::test_random_number_type PASSED                    [ 71%]
+tests/test_numbers.py::test_choose_true PASSED                           [ 76%]
+tests/test_numbers.py::test_choose_false PASSED                          [ 80%]
+tests/test_unittest.py::TestFigure::test_invalid_length PASSED           [ 85%]
+tests/test_unittest.py::TestFigure::test_rectangle_has_four_angles PASSED [ 90%]
+tests/test_unittest.py::TestFigure::test_square_has_four_angles PASSED   [ 95%]
+tests/test_unittest.py::TestFigure::test_triangle_has_three_angles PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name                  Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------
+src/lab3/figure.py       22      0      8      0   100%
+src/lab3/numbers.py      11      0      4      0   100%
+-----------------------------------------------------------------
+TOTAL                    33      0     12      0   100%
+
+1 empty file skipped.
+Required test coverage of 90% reached. Total coverage: 100.00%
+============================== 21 passed in 0.11s ==============================

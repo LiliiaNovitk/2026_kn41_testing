@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- python
+rootdir: 2026_kn41_testing/testing/2_lab
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 57 items / 55 deselected / 2 selected
+
+tests/test_figure.py::test_triangle_type PASSED                          [ 50%]
+tests/test_figure.py::test_square_length PASSED                          [100%]
+
+======================= 2 passed, 55 deselected in 0.03s =======================

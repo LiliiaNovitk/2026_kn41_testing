@@ -1,0 +1,38 @@
+# fixture db тимчасово змінена: LibraryDatabase("library_test.db") замість tmp_path
+$ poetry run pytest tests/test_library_db.py -v --tb=short
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- python
+rootdir: 2026_kn41_testing/testing/4_lab
+configfile: pyproject.toml
+collecting ... collected 4 items
+
+tests/test_library_db.py::test_add_students[names0] PASSED               [ 25%]
+tests/test_library_db.py::test_add_students[names1] FAILED               [ 50%]
+tests/test_library_db.py::test_add_and_delete_student FAILED             [ 75%]
+tests/test_library_db.py::test_data_saved_in_file PASSED                 [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_add_students[names1] ___________________________
+tests/test_library_db.py:19: in test_add_students
+    assert db.list_students() == names
+E   AssertionError: assert ['Дмитро', 'О...на', 'Сергій'] == ['Богдан', 'М...на', 'Сергій']
+E     
+E     At index 0 diff: 'Дмитро' != 'Богдан'
+E     Left contains 2 more items, first extra item: 'Ірина'
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E       [
+E     +     'Дмитро',...
+E     
+E     ...Full output truncated, use '-vv' to show
+_________________________ test_add_and_delete_student __________________________
+tests/test_library_db.py:32: in test_add_and_delete_student
+    assert len(db.list_students()) == 3
+E   AssertionError: assert 9 == 3
+E    +  where 9 = len(['Дмитро', 'Олена', 'Богдан', 'Марія', 'Ірина', 'Сергій', ...])
+E    +    where ['Дмитро', 'Олена', 'Богдан', 'Марія', 'Ірина', 'Сергій', ...] = list_students()
+E    +      where list_students = <lab4.library_db.LibraryDatabase object at 0x7f7fad986990>.list_students
+=========================== short test summary info ============================
+FAILED tests/test_library_db.py::test_add_students[names1] - AssertionError: ...
+FAILED tests/test_library_db.py::test_add_and_delete_student - AssertionError...
+========================= 2 failed, 2 passed in 0.05s ==========================

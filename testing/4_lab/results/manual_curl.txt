@@ -1,0 +1,16 @@
+$ curl -s -X POST localhost:5000/tasks -H 'Content-Type: application/json' -d '{"title": "Зробити звіт"}' -w '  -> HTTP %{http_code}'
+{ "id": 1, "title": "Зробити звіт"}  -> HTTP 201
+$ curl -s -X POST localhost:5000/tasks -H 'Content-Type: application/json' -d '{"title": "Здати лабу"}' -w '  -> HTTP %{http_code}'
+{ "id": 2, "title": "Здати лабу"}  -> HTTP 201
+$ curl -s -X POST localhost:5000/tasks -H 'Content-Type: application/json' -d '{}' -w '  -> HTTP %{http_code}'
+{ "error": "Поле title є обов'язковим"}  -> HTTP 400
+$ curl -s localhost:5000/tasks -w '  -> HTTP %{http_code}'
+[ { "id": 1, "title": "Зробити звіт" }, { "id": 2, "title": "Здати лабу" }]  -> HTTP 200
+$ curl -s -X DELETE localhost:5000/tasks/1 -w '  -> HTTP %{http_code}'
+{ "deleted": 1}  -> HTTP 200
+$ curl -s -X DELETE localhost:5000/tasks/1 -w '  -> HTTP %{http_code}'
+{ "error": "Завдання не знайдено"}  -> HTTP 404
+$ curl -s localhost:5000/tasks -w '  -> HTTP %{http_code}'
+[ { "id": 2, "title": "Здати лабу" }]  -> HTTP 200
+$ cat tasks.json
+[{"id": 2, "title": "Здати лабу"}]

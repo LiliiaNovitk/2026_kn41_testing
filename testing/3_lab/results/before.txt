@@ -1,0 +1,14 @@
+$ poetry run coverage erase
+$ poetry run coverage run -m pytest tests/test_figure.py::test_triangle_angles
+.                                                                        [100%]
+1 passed in 0.01s
+$ poetry run coverage report -m
+Name                  Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------------------
+src/lab3/figure.py       22      8      8      2    53%   13, 16, 19-21, 25-27
+src/lab3/numbers.py      11     11      4      0     0%   1-17
+-----------------------------------------------------------------
+TOTAL                    33     19     12      2    36%
+
+1 empty file skipped.
+Coverage failure: total of 36 is less than fail-under=90

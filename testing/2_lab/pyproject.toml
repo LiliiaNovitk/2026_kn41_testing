@@ -1,0 +1,31 @@
+[project]
+name = "2-lab"
+version = "0.1.0"
+description = "Лабораторна робота: тестування з бібліотекою pytest"
+authors = [
+    {name = "Новіткевич Лілія"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+]
+
+[tool.poetry]
+packages = [{ include = "lab2", from = "src" }]
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.0.0,<10.0.0)"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "unit: швидкі юніт-тести",
+    "slow: повільні тести"
+]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,45 @@
+[project]
+name = "3-lab"
+version = "0.1.0"
+description = "Лабораторна робота: покриття коду (coverage)"
+authors = [
+    {name = "Новіткевич Лілія"}
+]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+]
+
+[tool.poetry]
+packages = [{ include = "lab3", from = "src" }]
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.0.0,<10.0.0)",
+    "coverage (>=7.10.0,<8.0.0)",
+    "pytest-cov (>=7.0.0,<8.0.0)"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.report]
+skip_empty = true
+omit = [
+    "*/tests/*",
+    "test_*.py",
+    "*/.venv/*"
+]
+fail_under = 90
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

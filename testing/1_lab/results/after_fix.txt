@@ -1,0 +1,38 @@
+
+=== setUpClass: починаємо тести Figure ===
+test_all_figures_subtest (tests.test_figure.TestFigure.test_all_figures_subtest) ... ok
+test_angles (tests.test_figure.TestFigure.test_angles) ... ok
+test_figure_length (tests.test_figure.TestFigure.test_figure_length) ... ok
+test_figure_lengths (tests.test_figure.TestFigure.test_figure_lengths) ... ok
+test_figure_type (tests.test_figure.TestFigure.test_figure_type) ... ok
+test_negative_length (tests.test_figure.TestFigure.test_negative_length) ... ok
+test_unknown_figure (tests.test_figure.TestFigure.test_unknown_figure) ... ok
+test_zero_length (tests.test_figure.TestFigure.test_zero_length) ... ok
+=== tearDownClass: тести Figure завершено ===
+test_correct_age (tests.test_functions.TestAskAge.test_correct_age) ... ok
+test_wrong_age (tests.test_functions.TestAskAge.test_wrong_age) ... ok
+test_correct_number (tests.test_functions.TestCheckNumber.test_correct_number) ... ok
+test_wrong_number (tests.test_functions.TestCheckNumber.test_wrong_number) ... ok
+test_count_symbols (tests.test_functions.TestCountSymbols.test_count_symbols) ... ok
+test_digits (tests.test_functions.TestCountVowels.test_digits) ... ok
+test_empty (tests.test_functions.TestCountVowels.test_empty) ... ok
+test_english (tests.test_functions.TestCountVowels.test_english) ... ok
+test_no_vowels (tests.test_functions.TestCountVowels.test_no_vowels) ... ok
+test_ukrainian (tests.test_functions.TestCountVowels.test_ukrainian) ... ok
+test_upper_case (tests.test_functions.TestCountVowels.test_upper_case) ... ok
+test_empty_name (tests.test_functions.TestCreateName.test_empty_name) ... ok
+test_name (tests.test_functions.TestCreateName.test_name) ... ok
+test_divide (tests.test_functions.TestDivide.test_divide) ... ok
+test_divide_by_zero (tests.test_functions.TestDivide.test_divide_by_zero) ... ok
+test_get_value (tests.test_lecture.TestCounter.test_get_value) ... ok
+test_increment (tests.test_lecture.TestCounter.test_increment) ... ok
+test_set_negative_value (tests.test_lecture.TestCounter.test_set_negative_value) ... ok
+test_set_value (tests.test_lecture.TestCounter.test_set_value) ... ok
+test_with_assert (tests.test_lecture.TestTemperature.test_with_assert) ... ok
+test_with_subtest (tests.test_lecture.TestTemperature.test_with_subtest) ... ok
+test_with_unittest_methods (tests.test_lecture.TestTemperature.test_with_unittest_methods) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.003s
+
+OK
